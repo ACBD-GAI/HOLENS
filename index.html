@@ -322,6 +322,71 @@
       .lens-card > .actions .action{height:34px;font-size:12px}
     }
 
+
+    /* QTY visibility fix: keep the quantity outside the height-limited description area.
+       Long descriptions remain clamped, while the yellow QTY badge gets its own row. */
+    .qty-display-row{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;min-width:0;overflow:visible;margin:5px 0 7px}
+    .qty-display-row .qty-inline{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:10px;padding:8px 14px;border-radius:10px;overflow:visible}
+    .qty-display-row .qty-caption{font-size:15px;line-height:1.1;letter-spacing:.07em}
+    .qty-display-row .qty-num{font-size:34px;line-height:1;min-width:26px}
+    @media(max-width:759px){
+      .lens-card > .description-qty-layout{
+        order:2;
+        flex:0 0 auto !important;
+        min-height:auto !important;
+        min-width:0;
+        overflow:visible !important;
+        align-items:flex-start;
+        margin:0 0 3px !important;
+      }
+      .lens-card .description-qty-main{
+        flex:1 1 0;
+        min-width:0;
+        min-height:auto !important;
+        overflow:visible !important;
+        gap:0;
+      }
+      .lens-card .description-qty-main .lens-name{
+        display:-webkit-box;
+        -webkit-box-orient:vertical;
+        -webkit-line-clamp:2;
+        max-height:2.4em;
+        min-height:0;
+        overflow:hidden;
+        overflow-wrap:anywhere;
+        text-overflow:ellipsis;
+      }
+      .lens-card > .qty-display-row{
+        order:3;
+        flex:0 0 auto;
+        align-self:flex-start;
+        min-height:0;
+        margin:3px 0 5px;
+        overflow:visible;
+      }
+      .lens-card > .status-qty-row{
+        order:4;
+        flex:0 0 auto;
+        min-height:0;
+        margin:0 0 4px;
+      }
+      .lens-card > .note{order:5}
+      .lens-card > .actions{
+        order:6;
+        flex:0 0 auto;
+        min-height:36px;
+        margin-top:auto;
+        position:relative;
+        z-index:1;
+      }
+    }
+    @media(max-width:360px){
+      .qty-display-row{margin:2px 0 4px}
+      .qty-display-row .qty-inline{gap:8px;padding:7px 11px}
+      .qty-display-row .qty-caption{font-size:14px}
+      .qty-display-row .qty-num{font-size:31px;min-width:24px}
+    }
+
   </style>
 </head>
 <body>
@@ -479,9 +544,11 @@
         <div class="description-qty-layout">
           <div class="description-qty-main">
             <div class="lens-name" title="${esc(r.description)}">${esc(r.description)}</div>
-            <div class="qty-inline"><span class="qty-caption">QTY</span><span class="qty-num">${esc(r.qty)}</span></div>
           </div>
           <div class="lens-code"><span class="lens-code-label">LENS CODE</span><strong>${esc(r.lens_code)}</strong></div>
+        </div>
+        <div class="qty-display-row">
+          <div class="qty-inline"><span class="qty-caption">QTY</span><span class="qty-num">${esc(r.qty)}</span></div>
         </div>
         <div class="status-qty-row">
           ${mismatch?'<span class="mismatch-flag">MISMATCH</span>':''}
