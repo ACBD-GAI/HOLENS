@@ -387,6 +387,337 @@
       .qty-display-row .qty-num{font-size:31px;min-width:24px}
     }
 
+  
+
+    /* Final mobile card layout fix:
+       - Let long lens types wrap to their full height instead of clipping mid-word.
+       - Keep the description area flexible so it gives up space first.
+       - Reserve a fixed bottom row for each item's CHECK / X buttons. */
+    @media(max-width:759px){
+      .lens-card{
+        display:flex !important;
+        flex-direction:column !important;
+        min-height:0 !important;
+        overflow:hidden !important;
+      }
+
+      .lens-card > .card-meta-row{
+        order:1 !important;
+        display:flex !important;
+        align-items:flex-start !important;
+        flex:0 0 auto !important;
+        width:100%;
+        min-height:0 !important;
+        height:auto !important;
+        max-height:none !important;
+        margin:0 0 5px !important;
+        overflow:visible !important;
+      }
+
+      .lens-card > .card-meta-row .lens-type{
+        display:block !important;
+        flex:0 1 auto !important;
+        width:fit-content;
+        min-width:0 !important;
+        max-width:100% !important;
+        height:auto !important;
+        max-height:none !important;
+        padding:5px 8px !important;
+        font-size:clamp(10px,3.1vw,14px) !important;
+        line-height:1.2 !important;
+        white-space:normal !important;
+        overflow:visible !important;
+        overflow-wrap:anywhere !important;
+        word-break:normal !important;
+        -webkit-line-clamp:unset !important;
+      }
+
+      /* The description is the flexible region; controls below it stay visible. */
+      .lens-card > .description-qty-layout{
+        order:2 !important;
+        flex:1 1 0 !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        overflow:hidden !important;
+        align-items:flex-start !important;
+        margin:0 0 4px !important;
+      }
+
+      .lens-card .description-qty-main{
+        flex:1 1 0 !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        overflow:hidden !important;
+        gap:0 !important;
+      }
+
+      .lens-card .description-qty-main .lens-name{
+        display:-webkit-box !important;
+        -webkit-box-orient:vertical !important;
+        -webkit-line-clamp:2 !important;
+        max-height:2.4em !important;
+        min-height:0 !important;
+        overflow:hidden !important;
+        overflow-wrap:anywhere !important;
+        text-overflow:ellipsis !important;
+        line-height:1.2 !important;
+      }
+
+      .lens-card > .description-qty-layout .lens-code{
+        flex:0 0 auto !important;
+        min-width:0 !important;
+        max-width:40% !important;
+      }
+
+      .lens-card > .qty-display-row{
+        order:3 !important;
+        flex:0 0 auto !important;
+        align-self:flex-start !important;
+        min-height:0 !important;
+        margin:3px 0 5px !important;
+        overflow:visible !important;
+      }
+
+      .lens-card > .status-qty-row{
+        order:4 !important;
+        flex:0 0 auto !important;
+        min-height:0 !important;
+        margin:0 0 3px !important;
+      }
+
+      .lens-card > .note{
+        order:5 !important;
+        flex:0 1 auto !important;
+        min-height:0 !important;
+        max-height:2.35em !important;
+        margin-top:2px !important;
+        overflow:hidden !important;
+        display:-webkit-box !important;
+        -webkit-box-orient:vertical !important;
+        -webkit-line-clamp:2 !important;
+        line-height:1.15 !important;
+      }
+
+      .lens-card > .actions{
+        order:6 !important;
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+        flex:0 0 auto !important;
+        min-height:42px !important;
+        margin-top:auto !important;
+        gap:6px !important;
+        position:relative !important;
+        z-index:2 !important;
+      }
+
+      .lens-card > .actions .action{
+        display:block !important;
+        width:100% !important;
+        min-width:0 !important;
+        min-height:40px !important;
+        height:40px !important;
+        padding:4px 5px !important;
+        line-height:1.1 !important;
+      }
+    }
+
+    @media(max-width:360px){
+      .lens-card > .card-meta-row .lens-type{
+        font-size:10px !important;
+        padding:4px 7px !important;
+      }
+      .lens-card > .actions{min-height:38px !important;gap:5px !important}
+      .lens-card > .actions .action{min-height:38px !important;height:38px !important;font-size:11px !important}
+    }
+
+    @media(max-height:700px) and (max-width:759px){
+      .lens-card > .actions{min-height:36px !important}
+      .lens-card > .actions .action{min-height:36px !important;height:36px !important}
+      .lens-card > .qty-display-row{margin:2px 0 3px !important}
+    }
+
+  
+
+    /* Final mobile card alignment: the detail area scrolls independently while
+       CHECK / X remain fixed and visible at the bottom of every item card. */
+    @media(max-width:759px){
+      .cards{
+        min-height:0 !important;
+        overflow:hidden !important;
+        gap:7px !important;
+      }
+      .lens-card{
+        display:flex !important;
+        flex:1 1 0 !important;
+        flex-direction:column !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        padding:8px 10px !important;
+        overflow:hidden !important;
+      }
+      .lens-card > .lens-card-details{
+        display:block !important;
+        flex:1 1 0 !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        width:100% !important;
+        margin:0 !important;
+        padding:0 3px 5px 0 !important;
+        overflow-x:hidden !important;
+        overflow-y:auto !important;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:thin;
+      }
+      .lens-card > .lens-card-details > .card-meta-row{
+        display:block !important;
+        width:100% !important;
+        margin:0 0 6px !important;
+        padding:0 !important;
+        overflow:visible !important;
+      }
+      .lens-card .lens-type{
+        display:block !important;
+        width:fit-content !important;
+        max-width:100% !important;
+        min-width:0 !important;
+        height:auto !important;
+        max-height:none !important;
+        margin:0 !important;
+        padding:6px 8px !important;
+        font-size:clamp(11px,3.2vw,14px) !important;
+        line-height:1.25 !important;
+        white-space:normal !important;
+        overflow:visible !important;
+        overflow-wrap:anywhere !important;
+        word-break:normal !important;
+        -webkit-line-clamp:unset !important;
+      }
+      .lens-card .description-qty-layout{
+        display:flex !important;
+        flex:0 0 auto !important;
+        align-items:flex-start !important;
+        justify-content:space-between !important;
+        gap:8px !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        margin:5px 0 8px !important;
+        overflow:visible !important;
+      }
+      .lens-card .description-qty-main{
+        display:flex !important;
+        flex:1 1 0 !important;
+        flex-direction:column !important;
+        align-items:flex-start !important;
+        gap:0 !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        overflow:visible !important;
+      }
+      .lens-card .description-qty-main .lens-name{
+        display:block !important;
+        width:100% !important;
+        max-height:none !important;
+        min-height:0 !important;
+        margin:0 !important;
+        font-size:clamp(17px,4.8vw,21px) !important;
+        line-height:1.22 !important;
+        font-weight:900 !important;
+        white-space:normal !important;
+        overflow:visible !important;
+        overflow-wrap:anywhere !important;
+        word-break:normal !important;
+        text-overflow:clip !important;
+        -webkit-line-clamp:unset !important;
+      }
+      .lens-card .description-qty-layout .lens-code{
+        display:inline-flex !important;
+        flex:0 0 auto !important;
+        align-self:flex-start !important;
+        min-width:0 !important;
+        max-width:40% !important;
+        padding:5px 6px !important;
+        gap:2px !important;
+      }
+      .lens-card .description-qty-layout .lens-code-label{
+        font-size:8px !important;
+      }
+      .lens-card .description-qty-layout .lens-code strong{
+        font-size:clamp(16px,4.5vw,19px) !important;
+        line-height:1.12 !important;
+      }
+      .lens-card .qty-display-row{
+        display:flex !important;
+        flex:0 0 auto !important;
+        align-items:center !important;
+        justify-content:flex-start !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        margin:5px 0 7px !important;
+        overflow:visible !important;
+      }
+      .lens-card .qty-display-row .qty-inline{
+        display:inline-flex !important;
+        flex:0 0 auto !important;
+        align-items:baseline !important;
+        gap:8px !important;
+        padding:6px 11px !important;
+        overflow:visible !important;
+      }
+      .lens-card .qty-display-row .qty-caption{font-size:12px !important}
+      .lens-card .qty-display-row .qty-num{font-size:27px !important;line-height:1 !important}
+      .lens-card .status-qty-row{
+        display:flex !important;
+        flex:0 0 auto !important;
+        min-height:0 !important;
+        margin:2px 0 5px !important;
+      }
+      .lens-card .note{
+        display:block !important;
+        flex:0 0 auto !important;
+        max-height:none !important;
+        margin:5px 0 0 !important;
+        padding:6px 8px !important;
+        overflow:visible !important;
+        font-size:10px !important;
+        line-height:1.3 !important;
+        white-space:normal !important;
+        overflow-wrap:anywhere !important;
+        -webkit-line-clamp:unset !important;
+      }
+      .lens-card > .actions{
+        display:grid !important;
+        flex:0 0 auto !important;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+        gap:6px !important;
+        width:100% !important;
+        min-width:0 !important;
+        min-height:42px !important;
+        margin:6px 0 0 !important;
+        padding:0 !important;
+        position:relative !important;
+        z-index:3 !important;
+      }
+      .lens-card > .actions .action{
+        display:block !important;
+        width:100% !important;
+        min-width:0 !important;
+        min-height:40px !important;
+        height:40px !important;
+        margin:0 !important;
+        padding:4px 5px !important;
+        border-radius:9px !important;
+        font-size:clamp(11px,3.3vw,13px) !important;
+        line-height:1.1 !important;
+        white-space:nowrap !important;
+      }
+    }
+    @media(max-width:360px){
+      .lens-card{padding:7px 8px !important}
+      .lens-card > .actions{min-height:38px !important;gap:5px !important}
+      .lens-card > .actions .action{min-height:38px !important;height:38px !important;font-size:11px !important}
+    }
+
   </style>
 </head>
 <body>
@@ -538,26 +869,28 @@
       const matchedNote=matched?`<div class="note">Count confirmed: ${esc(r.qty_counted)}${r.checked_at?' · '+esc(new Date(r.checked_at).toLocaleString()):''}</div>`:'';
       const busy=state.saving.has(String(r.id));
       return `<article class="lens-card" data-id="${esc(r.id)}">
-        <div class="card-meta-row">
-          <div class="lens-type" title="${esc(r.lens_type)}">${esc(r.lens_type)}</div>
-        </div>
-        <div class="description-qty-layout">
-          <div class="description-qty-main">
-            <div class="lens-name" title="${esc(r.description)}">${esc(r.description)}</div>
+        <div class="lens-card-details" tabindex="0" aria-label="Lens details; scroll to read all text">
+          <div class="card-meta-row">
+            <div class="lens-type" title="${esc(r.lens_type)}">${esc(r.lens_type)}</div>
           </div>
-          <div class="lens-code"><span class="lens-code-label">LENS CODE</span><strong>${esc(r.lens_code)}</strong></div>
-        </div>
-        <div class="qty-display-row">
-          <div class="qty-inline"><span class="qty-caption">QTY</span><span class="qty-num">${esc(r.qty)}</span></div>
-        </div>
-        <div class="status-qty-row">
-          ${mismatch?'<span class="mismatch-flag">MISMATCH</span>':''}
+          <div class="description-qty-layout">
+            <div class="description-qty-main">
+              <div class="lens-name" title="${esc(r.description)}">${esc(r.description)}</div>
+            </div>
+            <div class="lens-code"><span class="lens-code-label">LENS CODE</span><strong>${esc(r.lens_code)}</strong></div>
+          </div>
+          <div class="qty-display-row">
+            <div class="qty-inline"><span class="qty-caption">QTY</span><span class="qty-num">${esc(r.qty)}</span></div>
+          </div>
+          <div class="status-qty-row">
+            ${mismatch?'<span class="mismatch-flag">MISMATCH</span>':''}
+          </div>
+          ${mismatchNote}${matchedNote}
         </div>
         <div class="actions">
           <button class="action check ${matched?'is-checked':'is-unchecked'}" data-action="match" data-id="${esc(r.id)}" aria-pressed="${matched?'true':'false'}" ${busy?'disabled':''}>${matched?'✓ CHECKED':'✓ CHECK'}</button>
           <button class="action mismatch" data-action="mismatch" data-id="${esc(r.id)}" ${busy?'disabled':''}>✕ X</button>
         </div>
-        ${mismatchNote}${matchedNote}
       </article>`;
     }
     function sortRowsBySheetOrder(){
